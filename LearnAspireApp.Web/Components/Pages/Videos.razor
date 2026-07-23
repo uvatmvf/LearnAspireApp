@@ -1,0 +1,120 @@
+@page "/videos"
+@rendermode InteractiveServer
+
+<PageTitle>Videos</PageTitle>
+
+<h1>Embed YouTube Video</h1>
+
+<div class="mb-3">
+    <label for="videoInput" class="form-label">YouTube URL or video ID</label>
+    <input id="videoInput" class="form-control" @bind="input" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ or dQw4w9WgXcQ" />
+</div>
+
+<div class="mb-3">
+    <button class="btn btn-primary me-2" @onclick="Embed">Embed</button>
+    <button class="btn btn-secondary" @onclick="Clear">Clear</button>
+</div>
+
+@if (!string.IsNullOrEmpty(videoId))
+{
+    <div class="ratio ratio-16x9 mt-3">
+        <iframe src="@EmbedUrl" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+}
+
+<div class="mt-4">
+    <h5>Sample videos</h5>
+    <div class="btn-group" role="group">
+        <button class="btn btn-outline-primary" @onclick='() => LoadSample("dQw4w9WgXcQ")'>Sample 1</button>
+        <button class="btn btn-outline-primary" @onclick='() => LoadSample("M7lc1UVf-VE")'>Sample 2</button>
+        <button class="btn btn-outline-primary" @onclick='() => LoadSample("ScMzIvxBSi4")'>Sample 3</button>
+        <button class="btn btn-outline-primary" @onclick='() => LoadSample("https://www.youtube.com/watch?v=zviPhvi1RBg")'>Add: zviPhvi1RBg</button>
+    </div>
+</div>
+
+@code {
+    private string input = string.Empty;
+    private string videoId = string.Empty;
+
+    private string EmbedUrl => $"https://www.youtube.com/embed/{videoId}?rel=0";
+
+    private void Embed()
+    {
+        var id = ExtractVideoId(input);
+        if (!string.IsNullOrEmpty(id))
+        {
+            videoId = id;
+        }
+    }
+
+    private void Clear()
+    {
+        input = string.Empty;
+        videoId = string.Empty;
+    }
+
+    private void LoadSample(string id)
+    {
+        input = id;
+        Embed();
+    }
+
+    private static string ExtractVideoId(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return string.Empty;
+
+        value = value.Trim();
+
+        // If the value looks like a plain ID (11 chars typical), return it
+        var simpleId = value;
+        if (simpleId.Length == 11 && System.Text.RegularExpressions.Regex.IsMatch(simpleId, "^[a-zA-Z0-9_-]+$"))
+            return simpleId;
+
+        try
+        {
+            // Common URL formats:
+            // - https://www.youtube.com/watch?v=VIDEOID
+            // - https://youtu.be/VIDEOID
+            // - https://www.youtube.com/embed/VIDEOID
+            var uri = new Uri(value);
+
+            // youtu.be/{id}
+            if (uri.Host.Contains("youtu.be"))
+            {
+                var id = uri.AbsolutePath.Trim('/');
+                return id;
+            }
+
+            // youtube.com - parse query string for v=
+            var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+            if (query.TryGetValue("v", out var vs) && vs.Count > 0)
+                return vs[0]!;
+
+            // /embed/{id}
+            var segments = uri.AbsolutePath.Split('/', System.StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length > 0)
+            {
+                var last = segments[^1];
+                if (last.Length >= 6) // crude check
+                    return last;
+            }
+        }
+        catch
+        {
+            // ignored - fall through to regex extraction
+        }
+
+        // Fallback: regex to find v= or /embed/ or youtu.be/ in arbitrary text
+        var m = System.Text.RegularExpressions.Regex.Match(value, "(?:v=|/embed/|youtu.be/)([a-zA-Z0-9_-]{6,})");
+        if (m.Success && m.Groups.Count > 1)
+            return m.Groups[1].Value;
+
+        // Last resort: extract alnum-like token of length 6-20
+        m = System.Text.RegularExpressions.Regex.Match(value, "([a-zA-Z0-9_-]{6,20})");
+        if (m.Success)
+            return m.Groups[1].Value;
+
+        return string.Empty;
+    }
+}
