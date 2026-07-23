@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LearnAspireApp.ApiService/LearnAspireApp.ApiService.csproj" />
+  <Project Path="LearnAspireApp.AppHost/LearnAspireApp.AppHost.csproj" />
+  <Project Path="LearnAspireApp.ServiceDefaults/LearnAspireApp.ServiceDefaults.csproj" />
+  <Project Path="LearnAspireApp.Tests/LearnAspireApp.Tests.csproj" />
+  <Project Path="LearnAspireApp.Web/LearnAspireApp.Web.csproj" />
+</Solution>
