@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
+    <!-- Removed explicit Microsoft.OpenApi reference to allow Microsoft.AspNetCore.OpenApi to bring a compatible transitive version of Microsoft.OpenApi -->
   </ItemGroup>
 
 </Project>
