@@ -1,0 +1,29 @@
+﻿@page "/legend"
+@rendermode InteractiveServer
+
+@using LearnAspireApp.Web.Components.Shared
+
+<PageTitle>Legends</PageTitle>
+
+<VideoPlayer Title="Videos" SampleIds="@sampleIds" InitialId="pIgfGxbtJMI">
+    <Story>
+        <p>A collection of stories and legend</p>
+    </Story>
+    <Sources>
+        <ul>
+            <li>Mazumdar, Akshoy Kumar. The Hindu History. New Dehli, Rupa Publications, 2008.</li>
+            <li>Major General, GD Bakshi. A History of Hinduism. Garuda Prakashan Pvt. Limited, 20 Aug. 2025.</li>
+        </ul>
+    </Sources>
+</VideoPlayer>
+
+@code {
+    private Dictionary<string, string> sampleIds = new()
+    {
+        ["9zZhtIAbFPg"] = "Avatars",
+        ["KGbsUZYyCm0"] = "Lion Kings",
+        ["pIgfGxbtJMI"] = "Musashi v. Ganryu",
+        ["jXRsxtWQJkA"] = "Swift Runner's Tail",
+        ["tBylJViHUXw"] = "Underwater Beasts",
+    };
+}

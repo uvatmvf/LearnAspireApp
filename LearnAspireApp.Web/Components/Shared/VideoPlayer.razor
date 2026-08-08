@@ -1,0 +1,164 @@
+@using System.Collections.Generic
+@using System.Linq
+@using Microsoft.AspNetCore.Components
+
+<div class="video-player-component">
+    @if (!string.IsNullOrEmpty(videoId))
+    {
+        <div class="ratio ratio-16x9 mt-3">
+            <iframe src="@EmbedUrl" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    }
+
+    <div class="mt-4">
+        <h5>@Title</h5>
+    @if (SampleIds != null && SampleIds.Any())
+    {
+        <!-- Use a wrapping flex container with a max height and vertical scroll so buttons don't stretch the page indefinitely -->
+        <div class="d-flex flex-wrap gap-2 sample-buttons" style="max-height:220px; overflow-y:auto;">
+            @foreach (var kv in SampleIds)
+            {
+                <button class="btn btn-outline-primary" @onclick="() => LoadSample(kv.Key)">@kv.Value</button>
+            }
+        </div>
+    }
+    </div>
+
+    <div class="mt-3">
+        @if (Story != null)
+        {
+            <h5>Story</h5>
+            @Story
+        }
+
+        @if (Notes != null)
+        {
+            <h5 class="mt-2">Notes</h5>
+            @Notes
+        }
+
+        @if (Sources != null)
+        {
+            <div class="mt-2">
+                <button class="btn btn-sm btn-link p-0" @onclick="ToggleSources" aria-expanded="@showSources" aria-controls="sources-list">
+                    <h5 style="display:inline">Sources</h5>
+                    <span class="ms-2">@((showSources) ? "▾" : "▸")</span>
+                </button>
+
+                @if (showSources)
+                {
+                    <div id="sources-list" class="mt-2">
+                        @Sources
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public string Title { get; set; } = "Videos";
+
+    [Parameter]
+    public IEnumerable<KeyValuePair<string, string>>? SampleIds { get; set; }
+
+    [Parameter]
+    public string? InitialId { get; set; }
+
+    [Parameter]
+    public RenderFragment? Story { get; set; }
+
+    [Parameter]
+    public RenderFragment? Notes { get; set; }
+
+    [Parameter]
+    public RenderFragment? Sources { get; set; }
+
+    private string input = string.Empty;
+    private string videoId = string.Empty;
+
+    private string EmbedUrl => $"https://www.youtube.com/embed/{videoId}?rel=0";
+
+    protected override void OnInitialized()
+    {
+        if (!string.IsNullOrWhiteSpace(InitialId))
+        {
+            input = InitialId!;
+            Embed();
+        }
+
+        base.OnInitialized();
+    }
+
+    private void Embed()
+    {
+        var id = ExtractVideoId(input);
+        if (!string.IsNullOrEmpty(id))
+        {
+            videoId = id;
+        }
+    }
+
+    private bool showSources;
+
+    private void ToggleSources()
+    {
+        showSources = !showSources;
+    }
+
+    private void LoadSample(string id)
+    {
+        input = id;
+        Embed();
+    }
+
+    private static string ExtractVideoId(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return string.Empty;
+
+        value = value.Trim();
+
+        var simpleId = value;
+        if (simpleId.Length == 11 && System.Text.RegularExpressions.Regex.IsMatch(simpleId, "^[a-zA-Z0-9_-]+$"))
+            return simpleId;
+
+        try
+        {
+            var uri = new Uri(value);
+
+            if (uri.Host.Contains("youtu.be"))
+            {
+                var id = uri.AbsolutePath.Trim('/');
+                return id;
+            }
+
+            var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+            if (query.TryGetValue("v", out var vs) && vs.Count > 0)
+                return vs[0]!;
+
+            var segments = uri.AbsolutePath.Split('/', System.StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length > 0)
+            {
+                var last = segments[^1];
+                if (last.Length >= 6)
+                    return last;
+            }
+        }
+        catch
+        {
+            // fall through
+        }
+
+        var m = System.Text.RegularExpressions.Regex.Match(value, "(?:v=|/embed/|youtu.be/)([a-zA-Z0-9_-]{6,})");
+        if (m.Success && m.Groups.Count > 1)
+            return m.Groups[1].Value;
+
+        m = System.Text.RegularExpressions.Regex.Match(value, "([a-zA-Z0-9_-]{6,20})");
+        if (m.Success)
+            return m.Groups[1].Value;
+
+        return string.Empty;
+    }
+}

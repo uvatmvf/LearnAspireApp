@@ -1,0 +1,48 @@
+﻿@page "/mhb"
+@rendermode InteractiveServer
+
+@using LearnAspireApp.Web.Components.Shared
+
+<PageTitle>Mahabharata</PageTitle>
+
+<VideoPlayer Title="Videos" SampleIds="@sampleIds" InitialId="GLtQO1c9__I">
+    <Story>
+        <p>The story of a civil war between factions of warriors in ancient India.</p>
+    </Story>
+    <Sources>
+        <ul>
+            <li>Dutt, Manmatha Nath. A Prose English Translation of the Mahabharata. Parimal Publications, 1902.</li>
+            <li>Bibek Debroy. The Valmiki Ramayana. Penguin Random House India Private Limited, 25 Oct. 2017.</li>
+        </ul>
+    </Sources>
+</VideoPlayer>
+
+<div class="mt-3">
+    <img src="img2/arjuna-krishna.png" alt="Arjuna and Krishna" class="img-fluid rounded" style="width:100%; object-fit:cover; display:block;" />
+</div>
+
+@code {
+    private Dictionary<string, string> sampleIds = new()
+    {
+        ["GLtQO1c9__I"] = "War & Peace (FULL)",
+        ["mi_FFnpvlBc"] = "Sambhava",
+        ["TQdsZVQ5HmE"] = "Kunti & Madri",
+        ["RPNnh7J2qhA"] = "Hidimba",
+        ["AEf9xxpNuNc"] = "Baka",
+        ["8aQdAnIYb2k"] = "Svayamvara",
+        ["s2uQFrk721I"] = "Digvijaya",
+        ["4dli63LrRpM"] = "Pandavas",
+        ["uyx2Pm4lQCE"] = "Arjuna",
+        ["5jtvKcewAwg"] = "Dyuta",
+        ["tzuq7PrEkr0"] = "Jatasura",
+        ["jdnNyLDUCMY"] = "Ghoshayatra",
+        ["FWcd4-Ak-EY"] = "Draupadi & Satyabhama",
+        ["Jv1s0X5V1fs"] = "Draupadi Harana",
+        ["AXM-UE4G2Sk"] = "Virata",
+        ["nU7pGNPHqy8"] = "Krishna",
+        ["uve1YPk1dzE"] = "Bhishma",
+        ["-hFyfhGQCk4"] = "Ashvatthama",
+        ["wpw8hXlOqW4"] = "Sanjaya",
+        ["0IFwW6yA7JQ"] = "End",
+    };
+}
