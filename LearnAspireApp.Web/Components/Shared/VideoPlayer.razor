@@ -14,7 +14,8 @@
         <h5>@Title</h5>
     @if (SampleIds != null && SampleIds.Any())
     {
-        <div class="btn-group" role="group">
+        <!-- Use a wrapping flex container with a max height and vertical scroll so buttons don't stretch the page indefinitely -->
+        <div class="d-flex flex-wrap gap-2 sample-buttons" style="max-height:220px; overflow-y:auto;">
             @foreach (var kv in SampleIds)
             {
                 <button class="btn btn-outline-primary" @onclick="() => LoadSample(kv.Key)">@kv.Value</button>
