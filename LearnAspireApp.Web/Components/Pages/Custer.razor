@@ -7,7 +7,7 @@
 
 <VideoPlayer Title="Custer's Last Dance" SampleIds="@sampleIds" InitialId="Hw6iGfSkZpI">
     <Story>
-        <p>Custer's Last Dance is a powerful narrative about the final days of General George Armstrong Custer and his troops at the Battle of Little Bighorn.</p>
+        <p>Custer's Last Dance is a powerful narrative about the triumph of the Lakota people, as told from their perspectives, about the final days of General George Armstrong Custer and his troops at the Battle of Little Bighorn.</p>
     </Story>
     <Sources>
         <ul>
@@ -17,10 +17,10 @@
 </VideoPlayer>
 
 @code {
-    private List<string> sampleIds = new()
+    private Dictionary<string, string> sampleIds = new()
     {
-        "Hw6iGfSkZpI", // Lakota Noon to 1
-        "sCRLxtPDd_A", // Lakota Noon to 2
-        "9hL-TmFfzg8"  // Bird's Eye View
+        ["Hw6iGfSkZpI"] = "Lakota Noon to 1",
+        ["sCRLxtPDd_A"] = "Lakota Noon to 2",
+        ["9hL-TmFfzg8"] = "Bird's Eye View"
     };
 }
