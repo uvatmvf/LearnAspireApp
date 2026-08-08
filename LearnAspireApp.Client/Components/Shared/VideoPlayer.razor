@@ -134,7 +134,7 @@
                 return id;
             }
 
-            // Parse query string manually to avoid server-only dependency on Microsoft.AspNetCore.WebUtilities
+            // Parse query string manually to avoid server-only dependency on framework helpers
             var v = GetQueryParameter(uri, "v");
             if (!string.IsNullOrEmpty(v))
                 return v;

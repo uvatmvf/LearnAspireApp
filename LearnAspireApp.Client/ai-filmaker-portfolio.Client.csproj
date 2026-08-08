@@ -3,6 +3,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ai_filmaker_portfolio.Client</RootNamespace>
+    <AssemblyName>ai_filmaker_portfolio.Client</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
