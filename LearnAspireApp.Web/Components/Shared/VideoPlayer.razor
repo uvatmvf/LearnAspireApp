@@ -31,10 +31,27 @@
             @Story
         }
 
+        @if (Notes != null)
+        {
+            <h5 class="mt-2">Notes</h5>
+            @Notes
+        }
+
         @if (Sources != null)
         {
-            <h5 class="mt-2">Sources</h5>
-            @Sources
+            <div class="mt-2">
+                <button class="btn btn-sm btn-link p-0" @onclick="ToggleSources" aria-expanded="@showSources" aria-controls="sources-list">
+                    <h5 style="display:inline">Sources</h5>
+                    <span class="ms-2">@((showSources) ? "▾" : "▸")</span>
+                </button>
+
+                @if (showSources)
+                {
+                    <div id="sources-list" class="mt-2">
+                        @Sources
+                    </div>
+                }
+            </div>
         }
     </div>
 </div>
@@ -51,6 +68,9 @@
 
     [Parameter]
     public RenderFragment? Story { get; set; }
+
+    [Parameter]
+    public RenderFragment? Notes { get; set; }
 
     [Parameter]
     public RenderFragment? Sources { get; set; }
@@ -78,6 +98,13 @@
         {
             videoId = id;
         }
+    }
+
+    private bool showSources;
+
+    private void ToggleSources()
+    {
+        showSources = !showSources;
     }
 
     private void LoadSample(string id)
