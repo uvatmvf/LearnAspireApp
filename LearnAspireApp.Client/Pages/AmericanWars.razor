@@ -1,0 +1,131 @@
+@page "/americana"
+
+@using ai_filmaker_portfolio.Client.Components.Shared
+
+<PageTitle>Americana</PageTitle>
+
+<VideoPlayer Title="Videos" SampleIds="@sampleIds" InitialId="0JCq1td3AkE">
+    <Story>
+        <p>These are videos depicting history of America.</p>
+    </Story>
+    <Sources>
+        <ul>
+            @foreach (var s in GetSortedSources())
+            {
+                <li>@s</li>
+            }
+        </ul>
+    </Sources>
+</VideoPlayer>
+
+@code {
+    private Dictionary<string, string> sampleIds = new()
+    {
+        ["0JCq1td3AkE"] = "Bent Fort",
+        ["jQKckGBk618"] = "Beacher Island",
+        ["pyDJwIxXvx0"] = "Black Elk Speaks",
+        ["U0q_dtnAmvs"] = "Battle of Solomon",
+        ["hGjwd6KmQg8"] = "The Conquistadors!",
+        ["9xBa89rG39E"] = "Dakota War",
+        ["0dwHY5rIYAo"] = "Ojibwe Dakota Sioux 100 Years War",
+        ["GWrsTpI4374"] = "Remember the Alamo",
+        ["Lwdb14_eOsU"] = "Snake Wars",
+        ["ajCuDrePwrI"] = "Sioux Fetterman Battle",
+        ["1OCugOMJwaM"] = "Hayfield & Box Wagon Fights",
+        ["1OCugOMJwaM"] = "Battle of Rosebud",
+        ["ZPYOAw1dmrc"] = "Wabash Runs Red",
+        ["lM_Rec9eiYU"] = "Red River War",
+        ["pkdViXDaPmA"] = "Sioux Safari Coup",
+        ["oC1tzs0Z3kg"] = "Metacom's War",
+        ["N7Ju3Wl4N7I"] = "Nez Perce War",
+        ["Dn5nqcntB60"] = "General Mackenzie",
+        ["AN9BdeiypEA"] = "Jack Hays & The Commanche",
+
+    };
+
+    private List<string> sources = new()
+    {
+        "Clodfelter, Micheal. The Dakota War. McFarland, 25 July 2015.",
+        "Springer, Charles H. Soldiering in Sioux Country: 1865. Frontier Heritage Press, 1971.",
+        "Vestal, Stanley. Warpath. U of Nebraska Press, 1984.",
+        "Kilmeade, Brian. Sam Houston and the Alamo Avengers. Penguin, 1 Dec. 2020.",
+        "Gregory Michno. The Deadliest Indian War in the West. Caxton Press, 2007.",
+        "David Sievert Lavender. Bent’s Fort. U of Nebraska Press, 1 Jan. 1954.",
+        "Mendoza, Patrick M. Song of Sorrow : Massacre at Sand Creek. Denver, Colo., Willow Wind Pub. Co, 1993.",
+        "Sides, Hampton. Blood and Thunder. Anchor, 9 Oct. 2007.",
+        "Coel, Margaret. Chief Left Hand. University of Oklahoma Press, 1 Mar. 1988.",
+        "Hyemeyohsts Storm, and John W Ravage. Seven Arrows. New York, Harper & Row, 1972.",
+        "Monnett, John H. The Battle of Beecher Island and the Indian War of 1867-1869. 1 May 1994.",
+        "Mcdermott, John. Circle of Fire. S.L., Stackpole Books, 2020.",
+        "McGinnis, Anthony. Counting Coup and Cutting Horses. Johnson Books, 1990.",
+        "Utley, Robert M, and Wilcomb E Washburn. Indian Wars. Boston Mass., Houghton Mifflin, 2002.",
+        "White, Lonnie J. Hostiles and Horse Soldiers. 1972.",
+        "Hyde, George E. A Sioux Chronicle. Norman, University Of Oklahoma Press, 1956.",
+        "Olson, James C. Red Cloud and the Sioux Problem. Lincoln, University Of Nebraska Press, 1975.",
+        "Greene, Jerome A. Morning Star Dawn: The Powder River Expedition and the Northern Cheyennes, 1876. Norman, University Of Oklahoma Press, 2003.",
+        "Weber, David J. The Spanish Frontier in North America. New Haven, Yale University Press, 2009.",
+        "Cozzens, Peter. Eyewitnesses to the Indian Wars, 1865-1890. Volume 2, the Wars for the Pacific Northwest. Mechanicsburg, Pa, Stackpole Books, 2002.",
+        "Cozzens, Peter. Conquering the Southern Plains. Mechanicsburg, Pa Stackpole Books, 2003.",
+        "Chalfant, William Y, and Robert M Utley. Cheyennes and Horse Soldiers : The 1857 Expedition and the Battle of Solomon’s Fork. Norman, University Of Oklahoma Press, 1989.",
+        "Johnson, Dorothy M. The Bloody Bozeman. Mountain Press Publishing, 1983.",
+        "Olson, James C. Red Cloud and the Sioux Problem. Lincoln, University Of Nebraska Press, 1975.",
+        "Vaughn, J W. Indian Fights. University of Oklahoma Press, 2002.",
+        "John Gregory Bourke. On the Border with Crook. University of Nebraska Press, 1891.",
+        "Mangum, Neil C. Battle of the Rosebud. Upton & Sons, 1987.",
+        "Van, Robert V. Banks of the Wabash. Robert V Van Trees, 1 Jan. 1986",
+        "White, Lonnie J. Hostiles and Horse Soldiers. Pruett Publishing, 1972",
+        "Springer, Charles H. Soldiering in Sioux Country: 1865. Frontier Heritage Press, 1971.",
+        "The Papers of the Order of Indian Wars. The Old Army Press. Fort Collins. 1975.",
+        "Mark Herbert Brown. The Flight of the Nez Perce. U of Nebraska Press, 1 Jan. 1982.",
+        "Gwynne, S. C. (2010). Empire of the Summer Moon: Quanah Parker and the rise and fall of the Comanches, the most powerful Indian tribe in American history.",
+        "Richardson, Rupert Norval. Comanche Barrier to South Plains Settlement. 1 Mar. 1993.",
+        "Monnett, John H. The Battle of Beecher Island and the Indian War of 1867-1869. 1 May 1994.",
+        "Mcdermott, John. Circle of Fire. S.L., Stackpole Books, 2020.",
+        "McGinnis, Anthony. Counting Coup and Cutting Horses. Johnson Books, 1990.",
+        "Lund, Duane R. The Indian Wars. Cambridge, Minn., Adventure Publications, 1995.",
+        "Chalfant, William Y. Cheyennes and Horse Soldiers. University of Oklahoma Press, 1 Oct. 2002.",
+    };
+
+    private IEnumerable<string> GetSortedSources()
+    {
+        // Normalize entries, remove duplicates (case-insensitive, after trimming invisible chars),
+        // then sort by first character (case-insensitive) and full text.
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var cleaned = new List<string>();
+
+        foreach (var s in sources)
+        {
+            var norm = NormalizeCitation(s);
+            if (string.IsNullOrEmpty(norm))
+                continue;
+
+            if (seen.Add(norm))
+            {
+                cleaned.Add(norm);
+            }
+        }
+
+        return cleaned
+            .OrderBy(s => char.ToUpperInvariant(s[0]))
+            .ThenBy(s => s)
+            .ToList();
+    }
+
+    private static string NormalizeCitation(string? s)
+    {
+        if (string.IsNullOrWhiteSpace(s))
+            return string.Empty;
+
+        // Remove common invisible/zero-width characters that were present in the file
+        var cleaned = s.Trim()
+            .Replace("\u200C", string.Empty)
+            .Replace("\u200D", string.Empty)
+            .Replace("\uFEFF", string.Empty)
+            .Replace('\u00A0', ' ');
+
+        // Collapse multiple whitespace into single spaces
+        cleaned = System.Text.RegularExpressions.Regex.Replace(cleaned, "\\s+", " ");
+
+        return cleaned;
+    }
+}

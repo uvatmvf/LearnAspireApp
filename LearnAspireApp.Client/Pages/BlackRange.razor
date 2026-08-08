@@ -1,0 +1,24 @@
+@page "/blackrange"
+
+@using ai_filmaker_portfolio.Client.Components.Shared
+
+<PageTitle>Black Range Tales</PageTitle>
+
+<VideoPlayer Title="Videos" SampleIds="@sampleIds" InitialId="hJRweS5vX3M">
+    <Story>
+        <p>Mining stories from 19th century America.</p>
+    </Story>
+    <Sources>
+        <ul>
+            <li>McKenna, James A. Black Range Tales: Chronicling Sixty Years of Life and Adventure in the Southwest. Rio Grande Press, 1 June 2008.</li>
+        </ul>
+    </Sources>
+</VideoPlayer>
+
+@code {
+    private Dictionary<string, string> sampleIds = new()
+    {
+        ["hJRweS5vX3M"] = "Baxter Crosses Over",
+        ["OsG3F4mTHCU"] = "Danny & The Devil",
+    };
+}

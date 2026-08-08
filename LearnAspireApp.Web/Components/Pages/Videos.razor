@@ -87,9 +87,9 @@
             }
 
             // youtube.com - parse query string for v=
-            var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
-            if (query.TryGetValue("v", out var vs) && vs.Count > 0)
-                return vs[0]!;
+            var v = GetQueryParameter(uri, "v");
+            if (!string.IsNullOrEmpty(v))
+                return v;
 
             // /embed/{id}
             var segments = uri.AbsolutePath.Split('/', System.StringSplitOptions.RemoveEmptyEntries);
@@ -116,5 +116,29 @@
             return m.Groups[1].Value;
 
         return string.Empty;
+    }
+
+    private static string? GetQueryParameter(Uri uri, string key)
+    {
+        if (uri == null || string.IsNullOrEmpty(uri.Query))
+            return null;
+
+        var q = uri.Query;
+        if (q.StartsWith("?"))
+            q = q.Substring(1);
+
+        var pairs = q.Split('&', StringSplitOptions.RemoveEmptyEntries);
+        foreach (var p in pairs)
+        {
+            var parts = p.Split('=', 2);
+            if (parts.Length == 0)
+                continue;
+            var k = Uri.UnescapeDataString(parts[0]);
+            if (!string.Equals(k, key, StringComparison.OrdinalIgnoreCase))
+                continue;
+            var v = parts.Length > 1 ? Uri.UnescapeDataString(parts[1]) : string.Empty;
+            return v;
+        }
+        return null;
     }
 }

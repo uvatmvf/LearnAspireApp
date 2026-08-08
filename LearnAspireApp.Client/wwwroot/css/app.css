@@ -1,0 +1,5 @@
+/* Minimal app styles for the standalone client */
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; }
+.page { display:flex; }
+.sidebar { width:260px; }
+main { flex:1; padding:1rem; }

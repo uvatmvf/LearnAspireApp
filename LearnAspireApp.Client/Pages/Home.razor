@@ -1,0 +1,155 @@
+@page "/"
+
+@inject NavigationManager Nav
+
+<PageTitle>Justin McCarthy | AI Filmmaker</PageTitle>
+<div class="home-banner mb-3" style="overflow:hidden;">
+    <img src="@bannerSrc" alt="Banner" style="width:100%; height:auto; object-fit:cover; display:block;" />
+</div>
+
+<div class="portfolio-page">
+    <section class="hero-section">
+        <div class="eyebrow">JUSTIN W. MCCARTHY</div>
+        <h1>AI Filmmaker</h1>
+        <p class="hero-subtitle">AI Storytelling · Generative Production</p>
+        <p class="hero-copy">
+            Creating serialized historical films and cinematic storytelling with AI-native production workflows.
+        </p>
+        <div class="hero-actions">
+            <a class="primary-action"
+               href="https://www.youtube.com/@@justinw.mccarthy2546/playlists"
+               target="_blank"
+               rel="noopener noreferrer">Watch</a>
+            <a class="secondary-action"
+               href="https://crackpot.substack.com/p/zen-prompting"
+               target="_blank"
+               rel="noopener noreferrer">Zen Prompting</a>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">PROCESS</div>
+                <h2>How I Make Films</h2>
+            </div>
+            <p>
+                I work across multiple models rather than relying on a single generation tool. Different models are selected
+                for character work, cinematography, motion, dialogue, and specific scene requirements. Generated material is
+                then refined through editing, sound design, continuity review, and iterative regeneration.
+            </p>
+        </div>
+
+        <div class="workflow-grid">
+            @foreach (var step in workflow)
+            {
+                <div class="workflow-step">
+                    <span class="step-number">@step.Number</span>
+                    <span>@step.Label</span>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-heading compact">
+            <div>
+                <div class="eyebrow">TOOLCHAIN</div>
+                <h2>Production Stack</h2>
+            </div>
+        </div>
+
+        <div class="tool-grid">
+            <article class="tool-card">
+                <div class="tool-kicker">IMAGE</div>
+                <h3>Frame Creation</h3>
+                <p>ChatGPT Images · Seedream · OpenArt</p>
+            </article>
+
+            <article class="tool-card">
+                <div class="tool-kicker">VIDEO</div>
+                <h3>Motion & Cinematography</h3>
+                <p>Veo · Seedance · Kling Omni · Wan</p>
+            </article>
+
+            <article class="tool-card">
+                <div class="tool-kicker">PRODUCTION</div>
+                <h3>Finishing & Continuity</h3>
+                <p>Prompt engineering · character references · editing · continuity review · multi-model iteration</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section final-section">
+        <div class="section-heading compact">
+            <div>
+                <div class="eyebrow">MORE</div>
+                <h2>Writing & Filmography</h2>
+            </div>
+        </div>
+
+        <div class="link-grid">
+            <a class="link-card"
+               href="https://crackpot.substack.com/p/zen-prompting"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span class="link-label">WRITING</span>
+                <strong>Zen Prompting</strong>
+                <span>Thoughts on structured prompting and creative AI workflows →</span>
+            </a>
+
+            <a class="link-card"
+               href="https://www.youtube.com/@@justinw.mccarthy2546/playlists"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span class="link-label">FILMOGRAPHY</span>
+                <strong>YouTube Playlists</strong>
+                <span>Serialized projects, long-form work, and experiments →</span>
+            </a>
+        </div>
+    </section>
+</div>
+
+@code {
+    private string bannerSrc = "img/wagons.png";
+
+    private readonly string[] bannerFiles = new[]
+    {
+        "wagons.png",
+        "arjuna-krishna.png",
+        "battle-cannon.png",
+        "battle-canyon.png",
+        "conquistadors.png",
+    };
+
+    protected override void OnInitialized()
+    {
+        try
+        {
+            var rnd = new Random();
+            var pick = bannerFiles[rnd.Next(bannerFiles.Length)];
+            bannerSrc = $"img/{pick}";
+        }
+        catch
+        {
+            // ignore
+        }
+
+        base.OnInitialized();
+    }
+
+    private readonly (string Number, string Label)[] workflow =
+    {
+        ("01", "Research"),
+        ("02", "Script"),
+        ("03", "Story Beats"),
+        ("04", "Character Design"),
+        ("05", "Reference Frames"),
+        ("06", "Image Generation"),
+        ("07", "Video Generation"),
+        ("08", "Dialogue & Sound"),
+        ("09", "Editing"),
+        ("10", "Continuity"),
+        ("11", "Publication")
+    };
+}

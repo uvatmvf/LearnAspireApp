@@ -1,0 +1,10 @@
+.page {
+    display: flex;
+}
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+}
+main {
+    flex: 1;
+}

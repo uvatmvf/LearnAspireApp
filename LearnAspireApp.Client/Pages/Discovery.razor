@@ -1,0 +1,27 @@
+@page "/discovery"
+
+@using ai_filmaker_portfolio.Client.Components.Shared
+
+<PageTitle>Age of Discovery</PageTitle>
+
+<VideoPlayer Title="Videos" SampleIds="@sampleIds" InitialId="NWP7kiPfF0A">
+    <Story>
+        <p>Voyages of discovery.</p>
+    </Story>
+    <Sources>
+        <ul>
+            <li>Captain Cook’s Voyages 1768-1770. London, The Folio Society, 1997.</li>
+            <li>Cook, Warren L. Flood Tide of Empire. New Haven : Yale University Press, 1973.</li>
+        </ul>
+    </Sources>
+</VideoPlayer>
+
+@code {
+    private Dictionary<string, string> sampleIds = new()
+    {
+        ["NWP7kiPfF0A"] = "Crisis at Nootka",
+        ["V2bna_572j8"] = "James Cook's 1st Voyage",
+        ["UBVT222VWVs"] = "James Cook's 2nd Voyage",
+        ["4GPymbQ0n_A"] = "James Cook's Last Voyage",
+    };
+}
